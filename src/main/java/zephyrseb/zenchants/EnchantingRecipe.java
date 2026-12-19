@@ -1,25 +1,24 @@
 package zephyrseb.zenchants;
 
-import net.minecraft.recipe.Ingredient;
-import net.minecraft.recipe.Recipe;
-import net.minecraft.recipe.RecipeType;
-import net.minecraft.world.World;
-
 import java.util.Optional;
 
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+
 public interface EnchantingRecipe extends Recipe<EnchantingRecipeInput> {
+
     @Override
     default RecipeType<EnchantingRecipe> getType() {
         return registry.ENCHANTING;
     }
 
     @Override
-    default boolean isIgnoredInRecipeBook() {
+    default boolean isSpecial() {
         return true;
     }
 
     @Override
-    default String getGroup() {
+    default String group() {
         return "";
     }
 
@@ -32,8 +31,8 @@ public interface EnchantingRecipe extends Recipe<EnchantingRecipeInput> {
         return 0;
     }
 
-    default boolean matches(EnchantingRecipeInput enchantingRecipeInput, World world) {
-        return Ingredient.matches(this.base(), enchantingRecipeInput.base()) && Ingredient.matches(this.addition(), enchantingRecipeInput.addition()) && Ingredient.matches(this.itemCost(), enchantingRecipeInput.itemCost());
+    default boolean matches(EnchantingRecipeInput enchantingRecipeInput, Level world) {
+        return Ingredient.testOptionalIngredient(this.base(), enchantingRecipeInput.base()) && Ingredient.testOptionalIngredient(this.addition(), enchantingRecipeInput.addition()) && Ingredient.testOptionalIngredient(this.itemCost(), enchantingRecipeInput.itemCost());
     }
 
     Optional<Ingredient> base();
@@ -41,4 +40,6 @@ public interface EnchantingRecipe extends Recipe<EnchantingRecipeInput> {
     Optional<Ingredient> addition();
 
     Optional<Ingredient> itemCost();
+
+    RecipeSerializer<? extends EnchantingRecipe> getSerializer();
 }

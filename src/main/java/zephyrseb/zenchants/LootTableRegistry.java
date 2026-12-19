@@ -1,158 +1,158 @@
 package zephyrseb.zenchants;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.entity.EntityType;
-import net.minecraft.item.Items;
-import net.minecraft.loot.LootPool;
-import net.minecraft.loot.LootTable;
-import net.minecraft.loot.LootTables;
-import net.minecraft.loot.condition.RandomChanceLootCondition;
-import net.minecraft.loot.condition.RandomChanceWithEnchantedBonusLootCondition;
-import net.minecraft.loot.entry.AlternativeEntry;
-import net.minecraft.loot.entry.ItemEntry;
-import net.minecraft.loot.function.SetCountLootFunction;
-import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
-import net.minecraft.loot.provider.number.UniformLootNumberProvider;
-import net.minecraft.registry.BuiltinRegistries;
-import net.minecraft.registry.RegistryKey;
+import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class LootTableRegistry {
-    private static final RegistryKey<LootTable> SKELETON_LOOT_TABLE_ID = EntityType.SKELETON.getLootTableKey().isPresent() ? EntityType.SKELETON.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> STRAY_LOOT_TABLE_ID = EntityType.STRAY.getLootTableKey().isPresent() ? EntityType.STRAY.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> BOGGED_LOOT_TABLE_ID = EntityType.BOGGED.getLootTableKey().isPresent() ? EntityType.BOGGED.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> PARCHED_LOOT_TABLE_ID = EntityType.PARCHED.getLootTableKey().isPresent() ? EntityType.PARCHED.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> ZOMBIE_LOOT_TABLE_ID = EntityType.ZOMBIE.getLootTableKey().isPresent() ? EntityType.ZOMBIE.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> HUSK_LOOT_TABLE_ID = EntityType.HUSK.getLootTableKey().isPresent() ? EntityType.HUSK.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> GUARDIAN_LOOT_TABLE_ID = EntityType.GUARDIAN.getLootTableKey().isPresent() ? EntityType.GUARDIAN.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> ELDER_GUARDIAN_LOOT_TABLE_ID = EntityType.ELDER_GUARDIAN.getLootTableKey().isPresent() ? EntityType.ELDER_GUARDIAN.getLootTableKey().get() : null;
-    private static final RegistryKey<LootTable> WITCH_LOOT_TABLE_ID = EntityType.WITCH.getLootTableKey().isPresent() ? EntityType.WITCH.getLootTableKey().get() : null;
+    private static final ResourceKey<LootTable> SKELETON_LOOT_TABLE_ID = EntityType.SKELETON.getDefaultLootTable().isPresent() ? EntityType.SKELETON.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> STRAY_LOOT_TABLE_ID = EntityType.STRAY.getDefaultLootTable().isPresent() ? EntityType.STRAY.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> BOGGED_LOOT_TABLE_ID = EntityType.BOGGED.getDefaultLootTable().isPresent() ? EntityType.BOGGED.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> PARCHED_LOOT_TABLE_ID = EntityType.PARCHED.getDefaultLootTable().isPresent() ? EntityType.PARCHED.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> ZOMBIE_LOOT_TABLE_ID = EntityType.ZOMBIE.getDefaultLootTable().isPresent() ? EntityType.ZOMBIE.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> HUSK_LOOT_TABLE_ID = EntityType.HUSK.getDefaultLootTable().isPresent() ? EntityType.HUSK.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> GUARDIAN_LOOT_TABLE_ID = EntityType.GUARDIAN.getDefaultLootTable().isPresent() ? EntityType.GUARDIAN.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> ELDER_GUARDIAN_LOOT_TABLE_ID = EntityType.ELDER_GUARDIAN.getDefaultLootTable().isPresent() ? EntityType.ELDER_GUARDIAN.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> WITCH_LOOT_TABLE_ID = EntityType.WITCH.getDefaultLootTable().isPresent() ? EntityType.WITCH.getDefaultLootTable().get() : null;
 
     public static void registerLootTables() {
         //Adds mod-specific loot to loot tables
         LootTableEvents.MODIFY.register((id, table, setter, registries) -> {
             //Adds loot to structure chests
-            if (LootTables.SIMPLE_DUNGEON_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .with(ItemEntry.builder(registry.REINFORCED_PATCH).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.BLADE_FRAGMENT).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,5))))
-                        .with(ItemEntry.builder(registry.BONE_SHARD).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,5))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.SIMPLE_DUNGEON == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.BLADE_FRAGMENT).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,5))))
+                        .add(LootItem.lootTableItem(registry.BONE_SHARD).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,5))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.IGLOO_CHEST_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .with(ItemEntry.builder(registry.SNOWFLAKE).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,2))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.IGLOO_CHEST == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(registry.SNOWFLAKE).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,2))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.END_CITY_TREASURE_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .with(ItemEntry.builder(registry.REINFORCED_PATCH).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.SHINING_STAR).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.SULFUR_DIAMOND).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,4))))
-                        .with(ItemEntry.builder(registry.FIRE_DIAMOND).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,4))))
-                        .with(ItemEntry.builder(registry.EARTH_DIAMOND).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,4))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.END_CITY_TREASURE == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.SULFUR_DIAMOND).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,4))))
+                        .add(LootItem.lootTableItem(registry.FIRE_DIAMOND).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,4))))
+                        .add(LootItem.lootTableItem(registry.EARTH_DIAMOND).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,4))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.PILLAGER_OUTPOST_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .with(ItemEntry.builder(registry.ARROWBOROS).weight(1))
-                        .with(ItemEntry.builder(registry.ARROW_WHEEL).weight(1))
-                        .with(ItemEntry.builder(registry.POLISH).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.ARROW_HEAD).weight(4).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,5))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.PILLAGER_OUTPOST == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(registry.ARROWBOROS).setWeight(1))
+                        .add(LootItem.lootTableItem(registry.ARROW_WHEEL).setWeight(1))
+                        .add(LootItem.lootTableItem(registry.POLISH).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.ARROW_HEAD).setWeight(4).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,5))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.SHIPWRECK_TREASURE_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .with(ItemEntry.builder(registry.REINFORCED_PATCH).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.SULFUR_DIAMOND).weight(2))
-                        .with(ItemEntry.builder(registry.FIRE_DIAMOND).weight(2))
-                        .with(ItemEntry.builder(registry.EARTH_DIAMOND).weight(2));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.SHIPWRECK_TREASURE == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.SULFUR_DIAMOND).setWeight(2))
+                        .add(LootItem.lootTableItem(registry.FIRE_DIAMOND).setWeight(2))
+                        .add(LootItem.lootTableItem(registry.EARTH_DIAMOND).setWeight(2));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.BURIED_TREASURE_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceLootCondition.builder(0.5f))
-                        .with(ItemEntry.builder(registry.SHINING_STAR).weight(1))
-                        .with(ItemEntry.builder(registry.SHARK_TOOTH).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))))
-                        .with(ItemEntry.builder(registry.GUARDIAN_SPIKE).weight(1).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.BURIED_TREASURE == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceCondition.randomChance(0.5f))
+                        .add(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(1))
+                        .add(LootItem.lootTableItem(registry.SHARK_TOOTH).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))))
+                        .add(LootItem.lootTableItem(registry.GUARDIAN_SPIKE).setWeight(1).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.DESERT_PYRAMID_CHEST == id) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceLootCondition.builder(0.25f))
-                        .with(ItemEntry.builder(registry.BONE_SHARD).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(3,6))));
-                table.pool(poolBuilder);
+            if (BuiltInLootTables.DESERT_PYRAMID == id) {
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceCondition.randomChance(0.25f))
+                        .add(LootItem.lootTableItem(registry.BONE_SHARD).apply(SetItemCountFunction.setCount(UniformGenerator.between(3,6))));
+                table.withPool(poolBuilder);
             }
-            if (LootTables.TRAIL_RUINS_COMMON_ARCHAEOLOGY == id) {
+            if (BuiltInLootTables.TRAIL_RUINS_ARCHAEOLOGY_COMMON == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.CLOTH_SCRAP).weight(2))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.CLOTH_SCRAP).setWeight(2))));
             }
-            if (LootTables.FISHING_TREASURE_GAMEPLAY == id) {
+            if (BuiltInLootTables.FISHING_TREASURE == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.SHARK_TOOTH).weight(1))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.SHARK_TOOTH).setWeight(1))));
             }
             //Adds loot to appear in trial chambers
-            if (LootTables.TRIAL_CHAMBERS_CORRIDOR_POT == id) {
+            if (BuiltInLootTables.TRIAL_CHAMBERS_CORRIDOR_POT == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(Items.LAPIS_LAZULI).weight(50).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,6))))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(Items.LAPIS_LAZULI).setWeight(50).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,6))))));
             }
-            if (LootTables.TRIAL_CHAMBER_CONSUMABLES_SPAWNER == id) {
+            if (BuiltInLootTables.SPAWNER_TRIAL_CHAMBER_CONSUMABLES == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.ARROW_HEAD).weight(3).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,5)))))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.REINFORCED_PATCH).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3)))))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.BLADE_FRAGMENT).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,5))))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.ARROW_HEAD).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,5)))))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3)))))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.BLADE_FRAGMENT).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,5))))));
             }
-            if (LootTables.OMINOUS_TRIAL_CHAMBER_CONSUMABLES_SPAWNER == id) {
+            if (BuiltInLootTables.SPAWNER_OMINOUS_TRIAL_CHAMBER_CONSUMABLES == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.SHINING_STAR).weight(1)))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.ARROWBOROS).weight(1)))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.ARROW_HEAD).weight(3).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,5)))))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.REINFORCED_PATCH).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,3)))))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.BLADE_FRAGMENT).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1,5))))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(1)))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.ARROWBOROS).setWeight(1)))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.ARROW_HEAD).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,5)))))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,3)))))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.BLADE_FRAGMENT).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(1,5))))));
             }
-            if (LootTables.TRIAL_CHAMBERS_REWARD_RARE_CHEST == id) {
+            if (BuiltInLootTables.TRIAL_CHAMBERS_REWARD_RARE == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.REINFORCED_PATCH).weight(3).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,6)))))
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.SHINING_STAR).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,4))))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.REINFORCED_PATCH).setWeight(3).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,6)))))
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,4))))));
             }
-            if (LootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_RARE_CHEST == id) {
+            if (BuiltInLootTables.TRIAL_CHAMBERS_REWARD_OMINOUS_RARE == id) {
                 table.modifyPools(builder -> builder
-                        .with(AlternativeEntry.builder(ItemEntry.builder(registry.SHINING_STAR).weight(2).apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2,4))))));
+                        .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(2).apply(SetItemCountFunction.setCount(UniformGenerator.between(2,4))))));
             }
             //Adds loot to be dropped by certain types of mob
             if (id == ZOMBIE_LOOT_TABLE_ID || id == HUSK_LOOT_TABLE_ID) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceWithEnchantedBonusLootCondition.builder(BuiltinRegistries.createWrapperLookup(), 0.1f, 0.05f))
-                        .with(ItemEntry.builder(registry.BLADE_FRAGMENT));
-                table.pool(poolBuilder);
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(VanillaRegistries.createLookup(), 0.1f, 0.05f))
+                        .add(LootItem.lootTableItem(registry.BLADE_FRAGMENT));
+                table.withPool(poolBuilder);
             }
             if (id == SKELETON_LOOT_TABLE_ID || id == STRAY_LOOT_TABLE_ID || id == BOGGED_LOOT_TABLE_ID || id == PARCHED_LOOT_TABLE_ID) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceWithEnchantedBonusLootCondition.builder(BuiltinRegistries.createWrapperLookup(), 0.1f, 0.05f))
-                        .with(ItemEntry.builder(registry.BONE_SHARD));
-                table.pool(poolBuilder);
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(VanillaRegistries.createLookup(), 0.1f, 0.05f))
+                        .add(LootItem.lootTableItem(registry.BONE_SHARD));
+                table.withPool(poolBuilder);
             }
             if (id == GUARDIAN_LOOT_TABLE_ID || id == ELDER_GUARDIAN_LOOT_TABLE_ID) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceWithEnchantedBonusLootCondition.builder(BuiltinRegistries.createWrapperLookup(), 0.1f, 0.05f))
-                        .with(ItemEntry.builder(registry.GUARDIAN_SPIKE));
-                table.pool(poolBuilder);
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(VanillaRegistries.createLookup(), 0.1f, 0.05f))
+                        .add(LootItem.lootTableItem(registry.GUARDIAN_SPIKE));
+                table.withPool(poolBuilder);
             }
             if (id == WITCH_LOOT_TABLE_ID) {
-                LootPool.Builder poolBuilder = LootPool.builder()
-                        .rolls(ConstantLootNumberProvider.create(1))
-                        .conditionally(RandomChanceWithEnchantedBonusLootCondition.builder(BuiltinRegistries.createWrapperLookup(), 0.1f, 0.05f))
-                        .with(ItemEntry.builder(registry.POLISH));
-                table.pool(poolBuilder);
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(VanillaRegistries.createLookup(), 0.1f, 0.05f))
+                        .add(LootItem.lootTableItem(registry.POLISH));
+                table.withPool(poolBuilder);
             }
         });
     }

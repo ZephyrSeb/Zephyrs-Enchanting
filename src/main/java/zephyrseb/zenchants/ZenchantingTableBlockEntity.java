@@ -1,25 +1,25 @@
 package zephyrseb.zenchants;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.component.ComponentMap;
-import net.minecraft.component.ComponentsAccess;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.storage.ReadView;
-import net.minecraft.storage.WriteView;
-import net.minecraft.text.Text;
-import net.minecraft.text.TextCodecs;
-import net.minecraft.util.Nameable;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Nameable;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
 public class ZenchantingTableBlockEntity extends BlockEntity implements Nameable {
@@ -33,35 +33,35 @@ public class ZenchantingTableBlockEntity extends BlockEntity implements Nameable
     public float bookRotation;
     public float lastBookRotation;
     public float targetBookRotation;
-    private static final Random RANDOM = Random.create();
+    private static final RandomSource RANDOM = RandomSource.create();
 
     @Nullable
-    private Text customName;
+    private Component customName;
 
     public ZenchantingTableBlockEntity(BlockPos pos, BlockState state) {
         super(registry.ENCHANTING_TABLE_ENTITY, pos, state);
     }
 
     @Override
-    protected void writeData(WriteView view) {
-        super.writeData(view);
-        view.putNullable("CustomName", TextCodecs.CODEC, this.customName);
+    protected void saveAdditional(ValueOutput view) {
+        super.saveAdditional(view);
+        view.storeNullable("CustomName", ComponentSerialization.CODEC, this.customName);
     }
 
     @Override
-    protected void readData(ReadView view) {
-        super.readData(view);
-        this.customName = tryParseCustomName(view, "CustomName");
+    protected void loadAdditional(ValueInput view) {
+        super.loadAdditional(view);
+        this.customName = parseCustomNameSafe(view, "CustomName");
     }
 
-    public static void tick(World world, BlockPos pos, BlockState ignoredState, ZenchantingTableBlockEntity blockEntity) {
+    public static void tick(Level world, BlockPos pos, BlockState ignoredState, ZenchantingTableBlockEntity blockEntity) {
         blockEntity.pageTurningSpeed = blockEntity.nextPageTurningSpeed;
         blockEntity.lastBookRotation = blockEntity.bookRotation;
-        PlayerEntity playerEntity = world.getClosestPlayer((double)pos.getX() + 0.5, (double)pos.getY() + 0.5, (double)pos.getZ() + 0.5, 3.0, false);
+        Player playerEntity = world.getNearestPlayer((double)pos.getX() + 0.5, (double)pos.getY() + 0.5, (double)pos.getZ() + 0.5, 3.0, false);
         if (playerEntity != null) {
             double d = playerEntity.getX() - ((double)pos.getX() + 0.5);
             double e = playerEntity.getZ() - ((double)pos.getZ() + 0.5);
-            blockEntity.targetBookRotation = (float) MathHelper.atan2(e, d);
+            blockEntity.targetBookRotation = (float) Mth.atan2(e, d);
             blockEntity.nextPageTurningSpeed += 0.1F;
             if (blockEntity.nextPageTurningSpeed < 0.5F || RANDOM.nextInt(40) == 0) {
                 float f = blockEntity.flipRandom;
@@ -102,45 +102,45 @@ public class ZenchantingTableBlockEntity extends BlockEntity implements Nameable
         }
 
         blockEntity.bookRotation += g * 0.4F;
-        blockEntity.nextPageTurningSpeed = MathHelper.clamp(blockEntity.nextPageTurningSpeed, 0.0F, 1.0F);
+        blockEntity.nextPageTurningSpeed = Mth.clamp(blockEntity.nextPageTurningSpeed, 0.0F, 1.0F);
         blockEntity.ticks++;
         blockEntity.pageAngle = blockEntity.nextPageAngle;
         float h = (blockEntity.flipRandom - blockEntity.nextPageAngle) * 0.4F;
-        h = MathHelper.clamp(h, -0.2F, 0.2F);
+        h = Mth.clamp(h, -0.2F, 0.2F);
         blockEntity.flipTurn = blockEntity.flipTurn + (h - blockEntity.flipTurn) * 0.9F;
-        blockEntity.nextPageAngle = blockEntity.nextPageAngle + blockEntity.flipTurn;
+        blockEntity.nextPageAngle += blockEntity.flipTurn;
     }
 
     @Override
-    public Text getName() {
-        return this.customName != null ? this.customName : Text.translatable("container.enchant");
+    public Component getName() {
+        return this.customName != null ? this.customName : Component.translatable("container.enchant");
     }
 
     @Nullable
     @Override
-    public Text getCustomName() {
+    public Component getCustomName() {
         return this.customName;
     }
 
-    protected void readComponents(ComponentsAccess components) {
-        super.readComponents(components);
-        this.customName = components.get(DataComponentTypes.CUSTOM_NAME);
+    protected void applyImplicitComponents(DataComponentGetter components) {
+        super.applyImplicitComponents(components);
+        this.customName = components.get(DataComponents.CUSTOM_NAME);
     }
 
     @Override
-    protected void addComponents(ComponentMap.Builder componentMapBuilder) {
-        super.addComponents(componentMapBuilder);
-        componentMapBuilder.add(DataComponentTypes.CUSTOM_NAME, this.customName);
+    protected void collectImplicitComponents(DataComponentMap.Builder componentMapBuilder) {
+        super.collectImplicitComponents(componentMapBuilder);
+        componentMapBuilder.set(DataComponents.CUSTOM_NAME, this.customName);
     }
 
     @Nullable
     @Override
-    public Packet<ClientPlayPacketListener> toUpdatePacket() {
-        return BlockEntityUpdateS2CPacket.create(this);
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
-    public NbtCompound toInitialChunkDataNbt(RegistryWrapper.WrapperLookup registryLookup) {
-        return new NbtCompound();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+        return new CompoundTag();
     }
 }
