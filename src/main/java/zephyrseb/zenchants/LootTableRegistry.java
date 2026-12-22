@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -17,15 +18,15 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class LootTableRegistry {
-    private static final ResourceKey<LootTable> SKELETON_LOOT_TABLE_ID = EntityType.SKELETON.getDefaultLootTable().isPresent() ? EntityType.SKELETON.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> STRAY_LOOT_TABLE_ID = EntityType.STRAY.getDefaultLootTable().isPresent() ? EntityType.STRAY.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> BOGGED_LOOT_TABLE_ID = EntityType.BOGGED.getDefaultLootTable().isPresent() ? EntityType.BOGGED.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> PARCHED_LOOT_TABLE_ID = EntityType.PARCHED.getDefaultLootTable().isPresent() ? EntityType.PARCHED.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> ZOMBIE_LOOT_TABLE_ID = EntityType.ZOMBIE.getDefaultLootTable().isPresent() ? EntityType.ZOMBIE.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> HUSK_LOOT_TABLE_ID = EntityType.HUSK.getDefaultLootTable().isPresent() ? EntityType.HUSK.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> GUARDIAN_LOOT_TABLE_ID = EntityType.GUARDIAN.getDefaultLootTable().isPresent() ? EntityType.GUARDIAN.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> ELDER_GUARDIAN_LOOT_TABLE_ID = EntityType.ELDER_GUARDIAN.getDefaultLootTable().isPresent() ? EntityType.ELDER_GUARDIAN.getDefaultLootTable().get() : null;
-    private static final ResourceKey<LootTable> WITCH_LOOT_TABLE_ID = EntityType.WITCH.getDefaultLootTable().isPresent() ? EntityType.WITCH.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> SKELETON_LOOT_TABLE_ID = EntityTypes.SKELETON.getDefaultLootTable().isPresent() ? EntityTypes.SKELETON.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> STRAY_LOOT_TABLE_ID = EntityTypes.STRAY.getDefaultLootTable().isPresent() ? EntityTypes.STRAY.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> BOGGED_LOOT_TABLE_ID = EntityTypes.BOGGED.getDefaultLootTable().isPresent() ? EntityTypes.BOGGED.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> PARCHED_LOOT_TABLE_ID = EntityTypes.PARCHED.getDefaultLootTable().isPresent() ? EntityTypes.PARCHED.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> ZOMBIE_LOOT_TABLE_ID = EntityTypes.ZOMBIE.getDefaultLootTable().isPresent() ? EntityTypes.ZOMBIE.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> HUSK_LOOT_TABLE_ID = EntityTypes.HUSK.getDefaultLootTable().isPresent() ? EntityTypes.HUSK.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> GUARDIAN_LOOT_TABLE_ID = EntityTypes.GUARDIAN.getDefaultLootTable().isPresent() ? EntityTypes.GUARDIAN.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> ELDER_GUARDIAN_LOOT_TABLE_ID = EntityTypes.ELDER_GUARDIAN.getDefaultLootTable().isPresent() ? EntityTypes.ELDER_GUARDIAN.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> WITCH_LOOT_TABLE_ID = EntityTypes.WITCH.getDefaultLootTable().isPresent() ? EntityTypes.WITCH.getDefaultLootTable().get() : null;
 
     public static void registerLootTables() {
         //Adds mod-specific loot to loot tables
