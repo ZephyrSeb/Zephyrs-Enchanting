@@ -44,12 +44,12 @@ public class ZenchantingTableBlockEntityRenderer implements BlockEntityRenderer<
         matrixStack.translate(0.5F, 0.75F, 0.5F);
         matrixStack.translate(0.0F, 0.1F + Mth.sin(state.time * 0.1F) * 0.01F, 0.0F);
         float f = state.yRot;
-        matrixStack.mulPose(Axis.YP.rotation(-f));
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(80.0F));
+        matrixStack.rotate(Axis.YP, -f);
+        matrixStack.rotateDegrees(Axis.ZP, 80.0F);
         float g = Mth.frac(state.flip + 0.25F) * 1.6F - 0.3F;
         float h = Mth.frac(state.flip + 0.75F) * 1.6F - 0.3F;
         BookModel.State bookModelState = BookModel.State.forAnimation(state.time, Mth.clamp(g, 0.0F, 1.0F), Mth.clamp(h, 0.0F, 1.0F), state.open);
-        queue.submitModel(this.book, bookModelState, matrixStack, BOOK_TEXTURE.renderType(RenderTypes::entitySolid), state.lightCoords, OverlayTexture.NO_OVERLAY, -1, this.spriteHolder.get(BOOK_TEXTURE), 0, state.breakProgress);
+        queue.submitModel(this.book, bookModelState, matrixStack, state.lightCoords, OverlayTexture.NO_OVERLAY, -1, BOOK_TEXTURE, this.spriteHolder, 0);
         matrixStack.popPose();
     }
 

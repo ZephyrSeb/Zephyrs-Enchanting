@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:bone_from_bone_shard"
+        "recipes": "zenchants:bone_from_bone_shard"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

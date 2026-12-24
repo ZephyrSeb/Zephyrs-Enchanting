@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:earth_diamond"
+        "recipes": "zenchants:earth_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

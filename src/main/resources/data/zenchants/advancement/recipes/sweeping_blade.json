@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:sweeping_blade"
+        "recipes": "zenchants:sweeping_blade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

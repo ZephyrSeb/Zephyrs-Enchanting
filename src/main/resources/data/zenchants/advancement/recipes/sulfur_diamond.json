@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:sulfur_diamond"
+        "recipes": "zenchants:sulfur_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

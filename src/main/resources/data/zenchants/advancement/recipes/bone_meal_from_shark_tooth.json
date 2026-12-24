@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:bone_meal_from_shark_tooth"
+        "recipes": "zenchants:bone_meal_from_shark_tooth"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

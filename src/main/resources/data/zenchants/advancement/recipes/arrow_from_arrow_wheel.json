@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:arrow_from_arrow_wheel"
+        "recipes": "zenchants:arrow_from_arrow_wheel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

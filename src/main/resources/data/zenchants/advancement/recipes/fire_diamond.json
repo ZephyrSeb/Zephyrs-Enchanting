@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:fire_diamond"
+        "recipes": "zenchants:fire_diamond"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

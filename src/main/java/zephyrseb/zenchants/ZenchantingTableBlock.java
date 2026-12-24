@@ -31,7 +31,6 @@ import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 public class ZenchantingTableBlock extends BaseEntityBlock {
-    public static final MapCodec<ZenchantingTableBlock> CODEC = simpleCodec(ZenchantingTableBlock::new);
     protected static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 12.0, 16.0);
     private static final Component SCREEN_TITLE = Component.translatable("container.upgrade");
     public static final List<BlockPos> POWER_PROVIDER_OFFSETS = BlockPos.betweenClosedStream(-2, 0, -2, 2, 1, 2)
@@ -41,11 +40,6 @@ public class ZenchantingTableBlock extends BaseEntityBlock {
 
     public ZenchantingTableBlock(BlockBehaviour.Properties settings) {
         super(settings);
-    }
-
-    @Override
-    public MapCodec<ZenchantingTableBlock> codec() {
-        return CODEC;
     }
 
     @Override

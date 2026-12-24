@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:iron_sword_from_blade_fragment"
+        "recipes": "zenchants:iron_sword_from_blade_fragment"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

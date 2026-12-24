@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:enchanting_table"
+        "recipes": "zenchants:enchanting_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

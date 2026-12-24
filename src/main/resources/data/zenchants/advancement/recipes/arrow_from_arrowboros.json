@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:arrow_from_arrowboros"
+        "recipes": "zenchants:arrow_from_arrowboros"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

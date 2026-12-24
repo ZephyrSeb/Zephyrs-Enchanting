@@ -84,6 +84,9 @@ public class EnchantingTransformRecipe implements EnchantingRecipe {
                             if (enchantment.exclusiveSet().contains(entry2.getKey()) && entry2.getKey().value() != enchantment) {
                                 bl = false;
                             }
+                            if (entry2.getKey().value().exclusiveSet().contains(registryEntry) && entry2.getKey().value() != enchantment) {
+                                bl = false;
+                            }
                         }
                     }
                     if (enchantment.getSupportedItems().contains(BuiltInRegistries.ITEM.wrapAsHolder(enchantingRecipeInput.getItem(0).getItem())) && bl) {
@@ -112,6 +115,9 @@ public class EnchantingTransformRecipe implements EnchantingRecipe {
                         if (enchantment.exclusiveSet().contains(entry2.getKey()) && entry2.getKey().value() != enchantment) {
                             bl = false;
                         }
+                        if (entry2.getKey().value().exclusiveSet().contains(registryEntry) && entry2.getKey().value() != enchantment) {
+                            bl = false;
+                        }
                     }
                 }
                 if (bl) {
@@ -135,6 +141,9 @@ public class EnchantingTransformRecipe implements EnchantingRecipe {
                 boolean bl = true;
                 for (Object2IntMap.Entry<Holder<Enchantment>> entry2 : enchantingRecipeInput.getItem(0).getEnchantments().entrySet()) {
                     if (enchantment.exclusiveSet().contains(entry2.getKey()) && entry2.getKey().value() != enchantment) {
+                        bl = false;
+                    }
+                    if (entry2.getKey().value().exclusiveSet().contains(registryEntry) && entry2.getKey().value() != enchantment) {
                         bl = false;
                     }
                 }

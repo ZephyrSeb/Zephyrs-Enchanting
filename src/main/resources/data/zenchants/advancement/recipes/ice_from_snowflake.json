@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "zenchants:ice_from_snowflake"
+        "recipes": "zenchants:ice_from_snowflake"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
