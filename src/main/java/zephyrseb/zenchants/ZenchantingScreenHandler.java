@@ -1,10 +1,13 @@
 package zephyrseb.zenchants;
 
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -74,6 +77,10 @@ public class ZenchantingScreenHandler extends ItemCombinerMenu {
         this.access.execute((world, pos) -> {
                     if (!player.hasInfiniteMaterials()) {
                         player.onEnchantmentPerformed(stack, getLevelCost());
+                    }
+                    player.awardStat(Stats.ENCHANT_ITEM);
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        CriteriaTriggers.ENCHANTED_ITEM.trigger(serverPlayer, stack, getLevelCost());
                     }
                 });
         world.playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 1.0F, world.getRandom().nextFloat() * 0.1F + 0.9F);

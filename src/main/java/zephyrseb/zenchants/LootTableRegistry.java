@@ -2,7 +2,6 @@ package zephyrseb.zenchants;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Items;
@@ -23,6 +22,7 @@ public class LootTableRegistry {
     private static final ResourceKey<LootTable> PARCHED_LOOT_TABLE_ID = EntityTypes.PARCHED.getDefaultLootTable().isPresent() ? EntityTypes.PARCHED.getDefaultLootTable().get() : null;
     private static final ResourceKey<LootTable> ZOMBIE_LOOT_TABLE_ID = EntityTypes.ZOMBIE.getDefaultLootTable().isPresent() ? EntityTypes.ZOMBIE.getDefaultLootTable().get() : null;
     private static final ResourceKey<LootTable> HUSK_LOOT_TABLE_ID = EntityTypes.HUSK.getDefaultLootTable().isPresent() ? EntityTypes.HUSK.getDefaultLootTable().get() : null;
+    private static final ResourceKey<LootTable> FROSTBITE_LOOT_TABLE_ID = EntityTypes.FROSTBITE.getDefaultLootTable().isPresent() ? EntityTypes.FROSTBITE.getDefaultLootTable().get() : null;
     private static final ResourceKey<LootTable> GUARDIAN_LOOT_TABLE_ID = EntityTypes.GUARDIAN.getDefaultLootTable().isPresent() ? EntityTypes.GUARDIAN.getDefaultLootTable().get() : null;
     private static final ResourceKey<LootTable> ELDER_GUARDIAN_LOOT_TABLE_ID = EntityTypes.ELDER_GUARDIAN.getDefaultLootTable().isPresent() ? EntityTypes.ELDER_GUARDIAN.getDefaultLootTable().get() : null;
     private static final ResourceKey<LootTable> WITCH_LOOT_TABLE_ID = EntityTypes.WITCH.getDefaultLootTable().isPresent() ? EntityTypes.WITCH.getDefaultLootTable().get() : null;
@@ -126,7 +126,7 @@ public class LootTableRegistry {
                         .add(AlternativesEntry.alternatives(LootItem.lootTableItem(registry.SHINING_STAR).setWeight(2).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2,4))))));
             }
             //Adds loot to be dropped by certain types of mob
-            if (id == ZOMBIE_LOOT_TABLE_ID || id == HUSK_LOOT_TABLE_ID) {
+            if (id == ZOMBIE_LOOT_TABLE_ID || id == HUSK_LOOT_TABLE_ID || id == FROSTBITE_LOOT_TABLE_ID) {
                 LootPool.Builder poolBuilder = LootPool.lootPool()
                         .setRolls(ContextIntProviders.exactly(1))
                         .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries.lookupOrThrow(Registries.ENCHANTMENT), 0.1f, 0.05f))

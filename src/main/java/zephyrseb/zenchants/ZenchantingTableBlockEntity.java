@@ -1,7 +1,7 @@
 package zephyrseb.zenchants;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -102,11 +102,11 @@ public class ZenchantingTableBlockEntity extends BlockEntity implements Nameable
         }
 
         blockEntity.bookRotation += g * 0.4F;
-        blockEntity.nextPageTurningSpeed = Mth.clamp(blockEntity.nextPageTurningSpeed, 0.0F, 1.0F);
+        blockEntity.nextPageTurningSpeed = Mth.clampedLerp(blockEntity.nextPageTurningSpeed, 0.0F, 1.0F);
         blockEntity.ticks++;
         blockEntity.pageAngle = blockEntity.nextPageAngle;
         float h = (blockEntity.flipRandom - blockEntity.nextPageAngle) * 0.4F;
-        h = Mth.clamp(h, -0.2F, 0.2F);
+        h = Mth.clampedLerp(h, -0.2F, 0.2F);
         blockEntity.flipTurn = blockEntity.flipTurn + (h - blockEntity.flipTurn) * 0.9F;
         blockEntity.nextPageAngle += blockEntity.flipTurn;
     }
@@ -140,7 +140,7 @@ public class ZenchantingTableBlockEntity extends BlockEntity implements Nameable
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registryLookup) {
         return new CompoundTag();
     }
 }

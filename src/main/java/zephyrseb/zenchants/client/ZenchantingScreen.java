@@ -3,9 +3,9 @@ package zephyrseb.zenchants.client;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.CyclingSlotBackground;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -56,19 +56,19 @@ public class ZenchantingScreen extends ItemCombinerScreen<ZenchantingScreenHandl
 
     //Draws a GUI, including slot icons to show what goes into which slot
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractBackground(context, mouseX, mouseY, delta);
-        this.renderSlotTooltip(context, mouseX, mouseY);
-        this.baseSlotIcon.extractRenderState(this.menu, context, delta, this.leftPos, this.topPos);
-        this.additionSlotIcon.extractRenderState(this.menu, context, delta, this.leftPos, this.topPos);
-        this.lapisSlotIcon.extractRenderState(this.menu, context, delta, this.leftPos, this.topPos);
+    public void extractBackground(GuiGraphicsExtractor context) {
+        super.extractBackground(context);
+        this.renderSlotTooltip(context, context.mouseX(), context.mouseY());
+        this.baseSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
+        this.additionSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
+        this.lapisSlotIcon.extractRenderState(this.menu, context, this.leftPos, this.topPos);
     }
 
     //Adds an arrow when an incorrect recipe is loaded into the table
     @Override
     protected void extractErrorIcon(GuiGraphicsExtractor context, int x, int y) {
         if (this.hasInvalidRecipe()) {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, ERROR_TEXTURE, x + 65 + 24, y + 46, 28, 21);
+            context.blitSprite(GuiPipeline.TEXTURED, ERROR_TEXTURE, x + 65 + 24, y + 46, 28, 21);
         }
     }
 
@@ -89,9 +89,8 @@ public class ZenchantingScreen extends ItemCombinerScreen<ZenchantingScreenHandl
     }
 
     //Draws the text displaying how many levels an operation costs
-    @Override
-    protected void extractSlots(GuiGraphicsExtractor context, int mouseX, int mouseY) {
-        super.extractSlots(context, mouseX, mouseY);
+    protected void extractSlots(GuiGraphicsExtractor context) {
+        super.extractSlots(context);
         int levelCost = this.menu.getLevelCost();
         if (levelCost >= 0) {
             int j = -8323296;
@@ -107,9 +106,10 @@ public class ZenchantingScreen extends ItemCombinerScreen<ZenchantingScreenHandl
             }
 
             if (text != null) {
-                int k = this.imageWidth - 8 - this.font.width(text) - 2;
-                context.fill(k - 2, 67, this.imageWidth - 8, 79, 1325400064);
-                context.centeredText(this.font, text, k + this.font.width(text) / 2, 69, j);
+                int tx = this.leftPos + this.imageWidth - 8 - this.font.width(text) - 2;
+                int ty = this.topPos + 69;
+                context.fill(tx - 2, ty - 2, this.leftPos + this.imageWidth - 8, ty + 10, 1325400064);
+                context.text(this.font, text, tx, ty, j);
             }
         }
     }

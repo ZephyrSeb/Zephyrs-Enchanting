@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.EnchantTableRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
@@ -48,7 +47,7 @@ public class ZenchantingTableBlockEntityRenderer implements BlockEntityRenderer<
         matrixStack.rotateDegrees(Axis.ZP, 80.0F);
         float g = Mth.frac(state.flip + 0.25F) * 1.6F - 0.3F;
         float h = Mth.frac(state.flip + 0.75F) * 1.6F - 0.3F;
-        BookModel.State bookModelState = BookModel.State.forAnimation(state.time, Mth.clamp(g, 0.0F, 1.0F), Mth.clamp(h, 0.0F, 1.0F), state.open);
+        BookModel.State bookModelState = BookModel.State.forAnimation(state.time, Mth.clampedLerp(g, 0.0F, 1.0F), Mth.clampedLerp(h, 0.0F, 1.0F), state.open);
         queue.submitModel(this.book, bookModelState, matrixStack, state.lightCoords, OverlayTexture.NO_OVERLAY, -1, BOOK_TEXTURE, this.spriteHolder, 0);
         matrixStack.popPose();
     }
